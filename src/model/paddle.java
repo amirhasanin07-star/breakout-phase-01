@@ -15,10 +15,10 @@ public class Paddle {
         this.x = GameConstants.padx;
     }
     public void moveLeft() {
-        this.x -= this.spd;
+        this.x = Math.clamp(this.x - this.spd, GameConstants.padmin, GameConstants.padmax);
     }
     public void moveRight() {
-        this.x += this.spd;
+        this.x = Math.clamp(this.x + this.spd, GameConstants.padmin, GameConstants.padmax);
     }
     public void reset() {
         this.x = GameConstants.padx;
