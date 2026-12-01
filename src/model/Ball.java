@@ -22,7 +22,7 @@ public class Ball {
     }
     public void launch(double ang) {
         this.vx = GameConstants.ballspd * Math.sin(ang);
-        this.vy = GameConstants.ballspd * Math.cos(ang);
+        this.vy = -Math.abs(GameConstants.ballspd * Math.cos(ang));
     }
     public void move() {
         this.x += this.vx;
