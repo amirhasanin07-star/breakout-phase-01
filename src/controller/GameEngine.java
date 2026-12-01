@@ -1,22 +1,32 @@
 package controller;
 
 import config.GameConstants;
+import model.Ball;
 import model.Paddle;
 import view.BreakoutCanvas;
 import javax.swing.Timer;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.Objects;
-
+import java.util.Random;
 public class GameEngine implements KeyListener {
     private final BreakoutCanvas view;
+    private final CollisionHandler collider;
     private final Paddle pad;
+    private final Ball ball;
     private final Timer timer;
+    private final Random rng;
+    private boolean launched;
     private boolean left;
     private boolean right;
     public GameEngine(BreakoutCanvas view) {
         this.view = Objects.requireNonNull(view, "BreakoutCanvas must not be null.");
+        this.collider = new CollisionHandler();
+        this.rng = new Random();
         this.pad = new Paddle();
+        this.ball = new Ball();
+        this.ball.attachToPaddle(this.pad);
+        this.launched = false;
         this.view.initializeScene();
         this.timer = new Timer(GameConstants.delay, e -> tick());
     }
@@ -33,6 +43,16 @@ public class GameEngine implements KeyListener {
     }
     private void tick() {
         updatePaddleMovement();
+        if (!launched) {
+            ball.attachToPaddle(pad);
+        } else {
+            ball.move();
+            boolean miss = collider.handleWallCollisions(ball);
+            if (miss) {
+                ball.attachToPaddle(pad);
+                launched = false;
+            }
+        }
         renderCurrentState();
     }
     private void updatePaddleMovement() {
@@ -42,15 +62,24 @@ public class GameEngine implements KeyListener {
             pad.moveRight();
         }
     }
-    private void renderCurrentState() {
-        view.render(pad);
+    private void handleLaunch() {
+        if (launched) {
+            return;
+        }
+        double max = GameConstants.startang;
+        double deg = rng.nextDouble(-max, max);
+        ball.launch(Math.toRadians(deg));
+        launched = true;
     }
-
+    private void renderCurrentState() {
+        view.render(pad, ball);
+    }
     @Override
     public void keyPressed(KeyEvent e) {
         switch (e.getKeyCode()) {
             case KeyEvent.VK_LEFT -> left = true;
             case KeyEvent.VK_RIGHT -> right = true;
+            case KeyEvent.VK_SPACE -> handleLaunch();
             default -> {
             }
         }
