@@ -16,6 +16,7 @@ public class GameEngine implements KeyListener {
     private final Ball ball;
     private final Timer timer;
     private final Random rng;
+    private int lives;
     private boolean launched;
     private boolean left;
     private boolean right;
@@ -25,6 +26,7 @@ public class GameEngine implements KeyListener {
         this.rng = new Random();
         this.pad = new Paddle();
         this.ball = new Ball();
+        this.lives = GameConstants.lives;
         this.ball.attachToPaddle(this.pad);
         this.launched = false;
         this.view.initializeScene();
@@ -42,16 +44,15 @@ public class GameEngine implements KeyListener {
         }
     }
     private void tick() {
+        if (lives <= 0) {
+            renderCurrentState();
+            return;
+        }
         updatePaddleMovement();
         if (!launched) {
             ball.attachToPaddle(pad);
         } else {
-            ball.move();
-            boolean miss = collider.handleWallCollisions(ball);
-            if (miss) {
-                ball.attachToPaddle(pad);
-                launched = false;
-            }
+            updatePhysics();
         }
         renderCurrentState();
     }
@@ -62,8 +63,27 @@ public class GameEngine implements KeyListener {
             pad.moveRight();
         }
     }
+    private void updatePhysics() {
+        ball.move();
+
+        boolean miss = collider.handleWallCollisions(ball);
+        if (miss) {
+            handleLifeLost();
+            return;
+        }
+        collider.handlePaddleCollision(ball, pad);
+    }
+    private void handleLifeLost() {
+        lives--;
+        if (lives <= 0) {
+            lives = 0;
+        } else {
+            ball.attachToPaddle(pad);
+        }
+        launched = false;
+    }
     private void handleLaunch() {
-        if (launched) {
+        if (launched || lives <= 0) {
             return;
         }
         double max = GameConstants.startang;
@@ -72,7 +92,7 @@ public class GameEngine implements KeyListener {
         launched = true;
     }
     private void renderCurrentState() {
-        view.render(pad, ball);
+        view.render(pad, ball, lives);
     }
     @Override
     public void keyPressed(KeyEvent e) {
