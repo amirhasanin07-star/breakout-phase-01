@@ -4,10 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2042474c-bdfc-4c87-81cc-28a43f7f80d2" name="Changes" comment="added 5x8 brick grid, aabb collisions, and high score storage">
-      <change afterPath="$PROJECT_DIR$/src/model/GameState.java" afterDir="false" />
+    <list default="true" id="2042474c-bdfc-4c87-81cc-28a43f7f80d2" name="Changes" comment=".">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/BreakoutApp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/BreakoutApp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controller/CollisionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/CollisionHandler.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/controller/GameEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/GameEngine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/model/Ball.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/model/Ball.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/model/Brick.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/model/Brick.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/model/Paddle.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/model/Paddle.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/storage/InMermoryScoreStorage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/storage/InMemoryScoreStorage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/view/BreakoutCanvas.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/BreakoutCanvas.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,23 +54,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2284578625573501" />
-      <entry key="MS500" value="1.7443226275832697" />
-      <entry key="S2" value="1.928838707495901" />
-      <entry key="S5" value="1.9709036240989652" />
-      <entry key="S10" value="1.98534441902259" />
-      <entry key="S30" value="1.9951012249431865" />
-      <entry key="S60" value="2.0047678707710177" />
-      <entry key="M2" value="2.1887552357868496" />
-      <entry key="M5" value="3.351024090708543" />
-      <entry key="M10" value="4.599264388764309" />
-      <entry key="M15" value="5.235808190684334" />
-      <entry key="M30" value="6.439655970474175" />
-      <entry key="H1" value="11.324225422320206" />
-      <entry key="H2" value="23.194964500046027" />
-      <entry key="H4" value="37.22429863511672" />
-      <entry key="D1" value="57.54428092814132" />
-      <entry key="W1" value="62.186237492477076" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.000000000000039" />
+      <entry key="M2" value="1.000000818632004" />
+      <entry key="M5" value="1.0240563664183298" />
+      <entry key="M10" value="1.7570903823560173" />
+      <entry key="M15" value="3.3944795785546753" />
+      <entry key="M30" value="8.613630726648294" />
+      <entry key="H1" value="15.329334107104428" />
+      <entry key="H2" value="25.324186091586068" />
+      <entry key="H4" value="41.23178811509135" />
+      <entry key="D1" value="76.07553786769013" />
+      <entry key="W1" value="86.15055865319385" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -71,37 +78,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="3.8605697092674035E-131" />
-      <entry key="S60" value="6.213348299642795E-66" />
-      <entry key="M2" value="2.4926588815244648E-33" />
-      <entry key="M5" value="9.092119599412938E-14" />
-      <entry key="M10" value="3.0153141792212854E-7" />
-      <entry key="M15" value="4.496642697398867E-5" />
-      <entry key="M30" value="0.0067057010799758" />
-      <entry key="H1" value="0.081888345202329" />
-      <entry key="H2" value="0.28616139712115085" />
-      <entry key="H4" value="0.534940554754592" />
-      <entry key="D1" value="0.9009850551430862" />
-      <entry key="W1" value="0.9852151554020475" />
+      <entry key="S30" value="2.0316800730730962E-266" />
+      <entry key="S60" value="1.4253701530034556E-133" />
+      <entry key="M2" value="3.7754074654313236E-67" />
+      <entry key="M5" value="2.6964075350926278E-27" />
+      <entry key="M10" value="5.1926944211003095E-14" />
+      <entry key="M15" value="1.3918587928261792E-9" />
+      <entry key="M30" value="3.730762378959796E-5" />
+      <entry key="H1" value="0.006107996708381398" />
+      <entry key="H2" value="0.07815367367169253" />
+      <entry key="H4" value="0.27955978550516225" />
+      <entry key="D1" value="0.8086224285867961" />
+      <entry key="W1" value="0.9701096533051033" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9922072055507575" />
-      <entry key="MS500" value="1.6719372080652284" />
-      <entry key="S2" value="1.9085451365926391" />
-      <entry key="S5" value="1.9625858429109415" />
-      <entry key="S10" value="1.9811511324459237" />
-      <entry key="S30" value="1.9936955792340152" />
-      <entry key="S60" value="2.004010256350029" />
-      <entry key="M2" value="2.1876675590718064" />
-      <entry key="M5" value="3.348743210883133" />
-      <entry key="M10" value="4.59712109242611" />
-      <entry key="M15" value="5.234082952858786" />
-      <entry key="M30" value="6.445249239143435" />
-      <entry key="H1" value="11.40541597248531" />
-      <entry key="H2" value="23.480656050568395" />
-      <entry key="H4" value="37.75893761485511" />
-      <entry key="D1" value="58.44520000329371" />
-      <entry key="W1" value="63.17144271337791" />
+      <entry key="MS100" value="3.7262187718763656E-4" />
+      <entry key="MS500" value="0.20618338715252035" />
+      <entry key="S2" value="0.6738502866815111" />
+      <entry key="S5" value="0.8539360868642984" />
+      <entry key="S10" value="0.9240866230307083" />
+      <entry key="S30" value="0.974026773080309" />
+      <entry key="S60" value="0.9869279472587581" />
+      <entry key="M2" value="0.9934432916190418" />
+      <entry key="M5" value="1.021427486027904" />
+      <entry key="M10" value="1.755764696583532" />
+      <entry key="M15" value="3.3935801708818034" />
+      <entry key="M30" value="8.61318782707523" />
+      <entry key="H1" value="15.33513924073194" />
+      <entry key="H2" value="25.40208078265327" />
+      <entry key="H4" value="41.511123340834146" />
+      <entry key="D1" value="76.88408966316022" />
+      <entry key="W1" value="87.12065688656581" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -119,6 +126,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Application.BreakoutApp.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -126,10 +134,12 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/beegboss/Downloads/gson-2.14.0.jar",
+    "last_opened_file_path": "/home/beegboss/IdeaProjects/breakout-phase-01",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "onboarding.tips.debug.path": "/home/beegboss/IdeaProjects/breakout-phase-01/src/Main.java",
@@ -164,6 +174,8 @@
     <MESSAGE value="added the necessary packages specified in the project instructions&#10;and added the gameconstants since it was the first one that was finished and would probably not be changed" />
     <MESSAGE value="added ball model, space launch, and wall rebounds" />
     <MESSAGE value="added 5x8 brick grid, aabb collisions, and high score storage" />
-    <option name="LAST_COMMIT_MESSAGE" value="added 5x8 brick grid, aabb collisions, and high score storage" />
+    <MESSAGE value="changed game engine, and added some features to canvas" />
+    <MESSAGE value="." />
+    <option name="LAST_COMMIT_MESSAGE" value="." />
   </component>
 </project>

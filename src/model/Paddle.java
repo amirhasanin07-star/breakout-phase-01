@@ -1,12 +1,13 @@
 package model;
+
 import config.GameConstants;
+
 public class Paddle {
     private double x;
     private final double y;
     private final int w;
     private final int h;
     private final double spd;
-
     public Paddle() {
         this.w = GameConstants.padw;
         this.h = GameConstants.padh;
@@ -15,13 +16,13 @@ public class Paddle {
         this.x = GameConstants.padx;
     }
     public void moveLeft() {
-        this.x = Math.clamp(this.x - this.spd, GameConstants.padmin, GameConstants.padmax);
+        x = Math.clamp(x - spd, GameConstants.padmin, GameConstants.padmax);
     }
     public void moveRight() {
-        this.x = Math.clamp(this.x + this.spd, GameConstants.padmin, GameConstants.padmax);
+        x = Math.clamp(x + spd, GameConstants.padmin, GameConstants.padmax);
     }
     public void reset() {
-        this.x = GameConstants.padx;
+        x = GameConstants.padx;
     }
     public double getX() {
         return x;

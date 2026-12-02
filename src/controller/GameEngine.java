@@ -13,6 +13,7 @@ import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
 public class GameEngine implements KeyListener {
     private final BreakoutCanvas view;
     private final CollisionHandler collider = new CollisionHandler();
@@ -27,7 +28,6 @@ public class GameEngine implements KeyListener {
     private int score;
     private int best;
     private int rem;
-
     private boolean left;
     private boolean right;
     public GameEngine(BreakoutCanvas view, HighScoreStorage store) {
@@ -35,7 +35,6 @@ public class GameEngine implements KeyListener {
         this.store = store;
         this.bricks = createBricks();
         this.best = store.loadHighScore();
-
         view.initializeScene(bricks);
         resetGame();
         timer = new Timer(GameConstants.delay, e -> tick());
@@ -48,12 +47,11 @@ public class GameEngine implements KeyListener {
         List<Brick> list = new ArrayList<>();
         int dx = GameConstants.bw + GameConstants.gap;
         int dy = GameConstants.bh + GameConstants.gap;
-
         for (int r = 0; r < GameConstants.rows; r++) {
             for (int c = 0; c < GameConstants.cols; c++) {
                 double x = GameConstants.leftm + c * dx;
                 double y = GameConstants.topm + r * dy;
-                list.add(new Brick(r, x, y, GameConstants.bw, GameConstants.bh, GameConstants.pts));
+                list.add(new Brick(r, c, x, y, GameConstants.bw, GameConstants.bh, GameConstants.pts));
             }
         }
         return list;
@@ -71,12 +69,10 @@ public class GameEngine implements KeyListener {
         } else if (state == GameState.RUNNING) {
             updateGame();
         }
-
         view.render(pad, ball, bricks, lives, score, best, state);
     }
     private void updateGame() {
         ball.move();
-
         if (collider.handleWallCollisions(ball)) {
             lives--;
             if (lives <= 0) {

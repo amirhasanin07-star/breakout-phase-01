@@ -1,6 +1,7 @@
 package model;
 
 import config.GameConstants;
+
 public class Ball {
     private double x;
     private double y;
@@ -11,28 +12,28 @@ public class Ball {
     public Ball() {
         this.d = GameConstants.balld;
         this.r = GameConstants.ballr;
-        this.vx = 0.0;
-        this.vy = 0.0;
+        vx = 0.0;
+        vy = 0.0;
     }
     public void attachToPaddle(Paddle pad) {
-        this.x = pad.getX() + (pad.getWidth() - this.d) / 2.0;
-        this.y = pad.getY() - this.d;
-        this.vx = 0.0;
-        this.vy = 0.0;
+        x = pad.getX() + (pad.getWidth() - d) / 2.0;
+        y = pad.getY() - d;
+        vx = 0.0;
+        vy = 0.0;
     }
     public void launch(double ang) {
-        this.vx = GameConstants.ballspd * Math.sin(ang);
-        this.vy = -Math.abs(GameConstants.ballspd * Math.cos(ang));
+        vx = GameConstants.ballspd * Math.sin(ang);
+        vy = -Math.abs(GameConstants.ballspd * Math.cos(ang));
     }
     public void move() {
-        this.x += this.vx;
-        this.y += this.vy;
+        x += vx;
+        y += vy;
     }
     public void reverseX() {
-        this.vx = -this.vx;
+        vx = -vx;
     }
     public void reverseY() {
-        this.vy = -this.vy;
+        vy = -vy;
     }
     public double getX() {
         return x;

@@ -48,6 +48,6 @@ public final class GameConstants {
     public static final double boxh = 130.0;
 
     private GameConstants() {
-        throw new AssertionError("GameConstants cannot be instantiated.");
+        throw new AssertionError();
     }
 }

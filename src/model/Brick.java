@@ -9,6 +9,7 @@ public class Brick {
     private final int h;
     private final int pts;
     private boolean dead;
+
     public Brick(int row, int col, double x, double y, int w, int h, int pts) {
         this.row = row;
         this.col = col;
@@ -20,10 +21,10 @@ public class Brick {
         this.dead = false;
     }
     public void destroy() {
-        this.dead = true;
+        dead = true;
     }
     public void reset() {
-        this.dead = false;
+        dead = false;
     }
     public boolean isDestroyed() {
         return dead;

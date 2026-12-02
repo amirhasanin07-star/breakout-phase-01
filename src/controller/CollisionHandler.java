@@ -5,11 +5,12 @@ import model.Ball;
 import model.Brick;
 import model.Paddle;
 import java.util.List;
+
 public class CollisionHandler {
     public boolean handleWallCollisions(Ball b) {
         double d = b.getDiameter();
-        if (b.getX() <= 0.0) {
-            b.setX(0.0);
+        if (b.getX() <= 0) {
+            b.setX(0);
             b.setVx(Math.abs(b.getVx()));
         } else if (b.getX() + d >= GameConstants.w) {
             b.setX(GameConstants.w - d);
@@ -22,7 +23,7 @@ public class CollisionHandler {
         return (b.getY() + d) > GameConstants.h;
     }
     public boolean handlePaddleCollision(Ball b, Paddle pad) {
-        if (b.getVy() <= 0.0) {
+        if (b.getVy() <= 0) {
             return false;
         }
         double d = b.getDiameter();
@@ -38,7 +39,7 @@ public class CollisionHandler {
         double off = Math.clamp((bx - px) / hw, -1.0, 1.0);
         double ang = off * Math.toRadians(GameConstants.maxang);
         double spd = b.getSpeed();
-        if (spd <= 0.0) {
+        if (spd <= 0) {
             spd = GameConstants.ballspd;
         }
         b.setVx(spd * Math.sin(ang));
@@ -68,18 +69,8 @@ public class CollisionHandler {
                 double oy = Math.min(otop, obot);
                 if (ox < oy) {
                     b.reverseX();
-                    if (oleft < oright) {
-                        b.setX(rx - bw);
-                    } else {
-                        b.setX(rx + rw);
-                    }
                 } else {
                     b.reverseY();
-                    if (otop < obot) {
-                        b.setY(ry - bh);
-                    } else {
-                        b.setY(ry + rh);
-                    }
                 }
                 br.destroy();
                 return br;
@@ -87,13 +78,8 @@ public class CollisionHandler {
         }
         return null;
     }
-    private boolean intersects(
-            double ax, double ay, double aw, double ah,
-            double bx, double by, double bw, double bh
-    ) {
-        return ax < bx + bw
-                && ax + aw > bx
-                && ay < by + bh
-                && ay + ah > by;
+    private boolean intersects(double ax, double ay, double aw, double ah,
+                               double bx, double by, double bw, double bh) {
+        return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
     }
 }
