@@ -4,14 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2042474c-bdfc-4c87-81cc-28a43f7f80d2" name="Changes" comment="added ball model, space launch, and wall rebounds">
-      <change afterPath="$PROJECT_DIR$/src/model/Brick.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/storage/HighScoreStorage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/storage/InMermoryScoreStorage.java" afterDir="false" />
+    <list default="true" id="2042474c-bdfc-4c87-81cc-28a43f7f80d2" name="Changes" comment="added 5x8 brick grid, aabb collisions, and high score storage">
+      <change afterPath="$PROJECT_DIR$/src/model/GameState.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controller/CollisionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/CollisionHandler.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/controller/GameEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/controller/GameEngine.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/view/BreakoutCanvas.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/view/BreakoutCanvas.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,23 +47,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000001844841249" />
-      <entry key="MS500" value="1.0460651253614268" />
-      <entry key="S2" value="1.6680854179873368" />
-      <entry key="S5" value="2.589290509009043" />
-      <entry key="S10" value="3.4031254958589736" />
-      <entry key="S30" value="4.336780501598794" />
-      <entry key="S60" value="4.648075356136925" />
-      <entry key="M2" value="4.8186010313649525" />
-      <entry key="M5" value="4.926086755109042" />
-      <entry key="M10" value="4.962859486084774" />
-      <entry key="M15" value="4.9800273586570505" />
-      <entry key="M30" value="5.50770680192899" />
-      <entry key="H1" value="10.385356531190615" />
-      <entry key="H2" value="22.368480413788426" />
-      <entry key="H4" value="36.18629879130631" />
-      <entry key="D1" value="55.79427553492018" />
-      <entry key="W1" value="60.224861205177675" />
+      <entry key="MS100" value="1.2284578625573501" />
+      <entry key="MS500" value="1.7443226275832697" />
+      <entry key="S2" value="1.928838707495901" />
+      <entry key="S5" value="1.9709036240989652" />
+      <entry key="S10" value="1.98534441902259" />
+      <entry key="S30" value="1.9951012249431865" />
+      <entry key="S60" value="2.0047678707710177" />
+      <entry key="M2" value="2.1887552357868496" />
+      <entry key="M5" value="3.351024090708543" />
+      <entry key="M10" value="4.599264388764309" />
+      <entry key="M15" value="5.235808190684334" />
+      <entry key="M30" value="6.439655970474175" />
+      <entry key="H1" value="11.324225422320206" />
+      <entry key="H2" value="23.194964500046027" />
+      <entry key="H4" value="37.22429863511672" />
+      <entry key="D1" value="57.54428092814132" />
+      <entry key="W1" value="62.186237492477076" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -75,37 +71,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="1.5975693146778322E-125" />
-      <entry key="S60" value="3.996960488518534E-63" />
-      <entry key="M2" value="6.322151918863176E-32" />
-      <entry key="M5" value="3.3139501481130387E-13" />
-      <entry key="M10" value="5.756691886937356E-7" />
-      <entry key="M15" value="6.920147058888949E-5" />
-      <entry key="M30" value="0.008318742127803301" />
-      <entry key="H1" value="0.09120713857918852" />
-      <entry key="H2" value="0.3020051962784557" />
-      <entry key="H4" value="0.549549994339419" />
-      <entry key="D1" value="0.9050401955514004" />
-      <entry key="W1" value="0.9858474000486053" />
+      <entry key="S30" value="3.8605697092674035E-131" />
+      <entry key="S60" value="6.213348299642795E-66" />
+      <entry key="M2" value="2.4926588815244648E-33" />
+      <entry key="M5" value="9.092119599412938E-14" />
+      <entry key="M10" value="3.0153141792212854E-7" />
+      <entry key="M15" value="4.496642697398867E-5" />
+      <entry key="M30" value="0.0067057010799758" />
+      <entry key="H1" value="0.081888345202329" />
+      <entry key="H2" value="0.28616139712115085" />
+      <entry key="H4" value="0.534940554754592" />
+      <entry key="D1" value="0.9009850551430862" />
+      <entry key="W1" value="0.9852151554020475" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8645373740584513" />
-      <entry key="MS500" value="1.014951614141917" />
-      <entry key="S2" value="1.6351619432692852" />
-      <entry key="S5" value="2.5008219549774076" />
-      <entry key="S10" value="3.302176549742954" />
-      <entry key="S30" value="4.276893923679942" />
-      <entry key="S60" value="4.613408305854379" />
-      <entry key="M2" value="4.79994468169504" />
-      <entry key="M5" value="4.918286831733481" />
-      <entry key="M10" value="4.958902127646796" />
-      <entry key="M15" value="4.977444582583414" />
-      <entry key="M30" value="5.514674657679617" />
-      <entry key="H1" value="10.475799547769638" />
-      <entry key="H2" value="22.66999594719973" />
-      <entry key="H4" value="36.7355419909169" />
-      <entry key="D1" value="56.69924994509594" />
-      <entry key="W1" value="61.2106987343053" />
+      <entry key="MS100" value="0.9922072055507575" />
+      <entry key="MS500" value="1.6719372080652284" />
+      <entry key="S2" value="1.9085451365926391" />
+      <entry key="S5" value="1.9625858429109415" />
+      <entry key="S10" value="1.9811511324459237" />
+      <entry key="S30" value="1.9936955792340152" />
+      <entry key="S60" value="2.004010256350029" />
+      <entry key="M2" value="2.1876675590718064" />
+      <entry key="M5" value="3.348743210883133" />
+      <entry key="M10" value="4.59712109242611" />
+      <entry key="M15" value="5.234082952858786" />
+      <entry key="M30" value="6.445249239143435" />
+      <entry key="H1" value="11.40541597248531" />
+      <entry key="H2" value="23.480656050568395" />
+      <entry key="H4" value="37.75893761485511" />
+      <entry key="D1" value="58.44520000329371" />
+      <entry key="W1" value="63.17144271337791" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -120,28 +116,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/beegboss/Downloads/gson-2.14.0.jar&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;/home/beegboss/IdeaProjects/breakout-phase-01/src/Main.java&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/beegboss/Downloads/gson-2.14.0.jar",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "/home/beegboss/IdeaProjects/breakout-phase-01/src/Main.java",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -167,6 +163,7 @@
     <MESSAGE value="jdk update" />
     <MESSAGE value="added the necessary packages specified in the project instructions&#10;and added the gameconstants since it was the first one that was finished and would probably not be changed" />
     <MESSAGE value="added ball model, space launch, and wall rebounds" />
-    <option name="LAST_COMMIT_MESSAGE" value="added ball model, space launch, and wall rebounds" />
+    <MESSAGE value="added 5x8 brick grid, aabb collisions, and high score storage" />
+    <option name="LAST_COMMIT_MESSAGE" value="added 5x8 brick grid, aabb collisions, and high score storage" />
   </component>
 </project>

@@ -3,6 +3,7 @@ package controller;
 import config.GameConstants;
 import model.Ball;
 import model.Brick;
+import model.GameState;
 import model.Paddle;
 import storage.HighScoreStorage;
 import view.BreakoutCanvas;
@@ -11,62 +12,40 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Random;
-
 public class GameEngine implements KeyListener {
     private final BreakoutCanvas view;
-    private final CollisionHandler collider;
-    private HighScoreStorage store;
-    private final Paddle pad;
-    private final Ball ball;
+    private final CollisionHandler collider = new CollisionHandler();
+    private final HighScoreStorage store;
+    private final Random rng = new Random();
+    private final Paddle pad = new Paddle();
+    private final Ball ball = new Ball();
     private final List<Brick> bricks;
     private final Timer timer;
-    private final Random rng;
+    private GameState state;
     private int lives;
     private int score;
     private int best;
     private int rem;
-    private boolean launched;
+
     private boolean left;
     private boolean right;
     public GameEngine(BreakoutCanvas view, HighScoreStorage store) {
-        this.view = Objects.requireNonNull(view, "BreakoutCanvas must not be null.");
-        this.store = Objects.requireNonNull(store, "HighScoreStorage must not be null.");
-        this.collider = new CollisionHandler();
-        this.rng = new Random();
-        this.pad = new Paddle();
-        this.ball = new Ball();
-        this.bricks = createBrickMatrix();
-        this.rem = this.bricks.size();
-        this.lives = GameConstants.lives;
-        this.score = 0;
-        this.best = Math.max(0, this.store.loadHighScore());
-        this.ball.attachToPaddle(this.pad);
-        this.launched = false;
-        this.view.initializeScene(this.bricks);
-        this.timer = new Timer(GameConstants.delay, e -> tick());
+        this.view = view;
+        this.store = store;
+        this.bricks = createBricks();
+        this.best = store.loadHighScore();
+
+        view.initializeScene(bricks);
+        resetGame();
+        timer = new Timer(GameConstants.delay, e -> tick());
     }
     public void start() {
-        renderCurrentState();
-        if (!timer.isRunning()) {
-            timer.start();
-        }
+        view.render(pad, ball, bricks, lives, score, best, state);
+        timer.start();
     }
-    public void stop() {
-        if (timer.isRunning()) {
-            timer.stop();
-        }
-    }
-    public void setScoreStorage(HighScoreStorage next) {
-        Objects.requireNonNull(next, "HighScoreStorage must not be null.");
-        this.store = next;
-        this.best = Math.max(this.best, this.store.loadHighScore());
-        this.store.saveHighScore(this.best);
-    }
-
-    private List<Brick> createBrickMatrix() {
-        List<Brick> grid = new ArrayList<>(GameConstants.total);
+    private List<Brick> createBricks() {
+        List<Brick> list = new ArrayList<>();
         int dx = GameConstants.bw + GameConstants.gap;
         int dy = GameConstants.bh + GameConstants.gap;
 
@@ -74,36 +53,39 @@ public class GameEngine implements KeyListener {
             for (int c = 0; c < GameConstants.cols; c++) {
                 double x = GameConstants.leftm + c * dx;
                 double y = GameConstants.topm + r * dy;
-                grid.add(new Brick(r, c, x, y, GameConstants.bw, GameConstants.bh, GameConstants.pts));
+                list.add(new Brick(r, x, y, GameConstants.bw, GameConstants.bh, GameConstants.pts));
             }
         }
-        return grid;
+        return list;
     }
     private void tick() {
-        if (lives <= 0 || rem <= 0) {
-            renderCurrentState();
-            return;
+        if (state == GameState.READY || state == GameState.RUNNING) {
+            if (left && !right) {
+                pad.moveLeft();
+            } else if (right && !left) {
+                pad.moveRight();
+            }
         }
-        updatePaddleMovement();
-        if (!launched) {
+        if (state == GameState.READY) {
             ball.attachToPaddle(pad);
-        } else {
-            updatePhysics();
+        } else if (state == GameState.RUNNING) {
+            updateGame();
         }
-        renderCurrentState();
+
+        view.render(pad, ball, bricks, lives, score, best, state);
     }
-    private void updatePaddleMovement() {
-        if (left && !right) {
-            pad.moveLeft();
-        } else if (right && !left) {
-            pad.moveRight();
-        }
-    }
-    private void updatePhysics() {
+    private void updateGame() {
         ball.move();
-        boolean miss = collider.handleWallCollisions(ball);
-        if (miss) {
-            handleLifeLost();
+
+        if (collider.handleWallCollisions(ball)) {
+            lives--;
+            if (lives <= 0) {
+                lives = 0;
+                state = GameState.GAME_OVER;
+            } else {
+                ball.attachToPaddle(pad);
+                state = GameState.READY;
+            }
             return;
         }
         collider.handlePaddleCollision(ball, pad);
@@ -111,54 +93,54 @@ public class GameEngine implements KeyListener {
         if (hit != null) {
             score += hit.getPoints();
             rem--;
-            syncHighScore();
+            if (score > best) {
+                best = score;
+                store.saveHighScore(best);
+            }
+            if (rem == 0) {
+                state = GameState.VICTORY;
+            }
         }
     }
-    private void handleLifeLost() {
-        lives--;
-        if (lives <= 0) {
-            lives = 0;
-            syncHighScore();
-        } else {
-            ball.attachToPaddle(pad);
+    public void resetGame() {
+        for (Brick br : bricks) {
+            br.reset();
         }
-        launched = false;
-    }
-    private void handleLaunch() {
-        if (launched || lives <= 0 || rem <= 0) {
-            return;
-        }
-        double max = GameConstants.startang;
-        double deg = rng.nextDouble(-max, max);
-        ball.launch(Math.toRadians(deg));
-        launched = true;
-    }
-    private void syncHighScore() {
-        if (score > best) {
-            best = score;
-            store.saveHighScore(best);
-        }
-    }
-    private void renderCurrentState() {
-        view.render(pad, ball, bricks, lives, score, best);
+        rem = bricks.size();
+        lives = GameConstants.lives;
+        score = 0;
+        pad.reset();
+        ball.attachToPaddle(pad);
+        state = GameState.READY;
     }
     @Override
     public void keyPressed(KeyEvent e) {
-        switch (e.getKeyCode()) {
-            case KeyEvent.VK_LEFT -> left = true;
-            case KeyEvent.VK_RIGHT -> right = true;
-            case KeyEvent.VK_SPACE -> handleLaunch();
-            default -> {
+        int k = e.getKeyCode();
+        if (k == KeyEvent.VK_LEFT) {
+            left = true;
+        } else if (k == KeyEvent.VK_RIGHT) {
+            right = true;
+        } else if (k == KeyEvent.VK_SPACE && state == GameState.READY) {
+            double deg = rng.nextDouble(-GameConstants.startang, GameConstants.startang);
+            ball.launch(Math.toRadians(deg));
+            state = GameState.RUNNING;
+        } else if (k == KeyEvent.VK_P) {
+            if (state == GameState.RUNNING) {
+                state = GameState.PAUSED;
+            } else if (state == GameState.PAUSED) {
+                state = GameState.RUNNING;
             }
+        } else if (k == KeyEvent.VK_R) {
+            resetGame();
         }
     }
     @Override
     public void keyReleased(KeyEvent e) {
-        switch (e.getKeyCode()) {
-            case KeyEvent.VK_LEFT -> left = false;
-            case KeyEvent.VK_RIGHT -> right = false;
-            default -> {
-            }
+        int k = e.getKeyCode();
+        if (k == KeyEvent.VK_LEFT) {
+            left = false;
+        } else if (k == KeyEvent.VK_RIGHT) {
+            right = false;
         }
     }
     @Override
